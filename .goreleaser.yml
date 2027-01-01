@@ -63,10 +63,10 @@ dockers:
     #   * quay.io/getpantheon/pauditd:v1
     #   * quay.io/getpantheon/pauditd:v1.0
     #   * quay.io/getpantheon/pauditd:latest
-      - '{{ if .IsSnapshot }}{{ .ProjectName }}:{{ .Version }}{{ else }}quay.io/getpantheon/pauditd:{{ .Tag }}{{ end }}'
-      - '{{ if not .IsSnapshot }}quay.io/getpantheon/pauditd:v{{ .Major }}{{ end }}'
-      - '{{ if not .IsSnapshot }}quay.io/getpantheon/pauditd:v{{ .Major }}.{{ .Minor }}{{ end }}'
-      - '{{ if not .IsSnapshot }}quay.io/getpantheon/pauditd:latest{{ end }}'
+      - '{{ if .IsSnapshot }}{{ .ProjectName }}:{{ .Version }}{{ else }}us-docker.pkg.dev/pantheon-artifacts/internal/pauditd:{{ .Tag }}{{ end }}'
+      - '{{ if not .IsSnapshot }}us-docker.pkg.dev/pantheon-artifacts/internal/pauditd:v{{ .Major }}{{ end }}'
+      - '{{ if not .IsSnapshot }}us-docker.pkg.dev/pantheon-artifacts/internal/pauditd:v{{ .Major }}.{{ .Minor }}{{ end }}'
+      - '{{ if not .IsSnapshot }}us-docker.pkg.dev/pantheon-artifacts/internal/pauditd:latest{{ end }}'
     skip_push: '{{ .IsSnapshot }}'
 
 # GitHub Releases

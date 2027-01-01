@@ -9,11 +9,10 @@ endif
 
 ifdef CIRCLE_BUILD_NUM
   BUILD_NUM := $(CIRCLE_BUILD_NUM)
-  QUAY := docker login -p "$$QUAY_PASSWD" -u "$$QUAY_USER" quay.io
 endif
 
 # These can be overridden
-REGISTRY ?= quay.io/getpantheon
+REGISTRY ?= us-docker.pkg.dev/pantheon-artifacts/internal
 IMAGE		 ?= $(REGISTRY)/$(APP):$(BUILD_NUM)
 
 build: build-linux
@@ -42,8 +41,7 @@ bench-cpu-long:
 build-docker:
 	docker build -t $(IMAGE) .
 
-push-circle: setup-quay
-	make push
+push-circle: push
 
 push:
 	docker push $(IMAGE)
@@ -51,9 +49,4 @@ push:
 snapshot:
 	goreleaser --snapshot --rm-dist --debug
 
-setup-quay:: ## setup docker login for quay.io
-ifdef CIRCLE_BUILD_NUM
-	@$(QUAY) > /dev/null
-endif
-
-.PHONY: test test-cov-html bench bench-cpu bench-cpu-long bin setup-quay build-docker push push-circle
+.PHONY: test test-cov-html bench bench-cpu bench-cpu-long bin build-docker push push-circle
